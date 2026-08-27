@@ -58,7 +58,6 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="thumb" data-fallback='${placeholderIcon()}'>
           ${thumbContent}
           ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
-          <span class="stamp">Hand<br>made</span>
         </div>
         <div class="card-body">
           <p class="cat">${p.category}</p>

@@ -1,31 +1,28 @@
 /* ==========================================================
-   DESIGN TOKENS — Premium ivory & gold
+   DESIGN TOKENS — International minimalist (Muji / COS style)
    ========================================================== */
 :root{
-  --ivory:      #FAF6EE;   /* primary background */
-  --ivory-dim:  #F1EADA;   /* card / section tint */
-  --paper:      #FFFFFF;   /* card surface */
-  --charcoal:   #221F1C;   /* primary text */
-  --oxblood:    #5C1F27;   /* deep maroon — primary action */
-  --oxblood-dark:#471620;
-  --gold:       #B5893B;   /* metallic accent */
-  --gold-bright:#C9A44C;
-  --hairline:   rgba(34,31,28,0.12);
-  --text-muted: #756B5C;
+  --bg:         #FFFFFF;
+  --paper:      #FAFAFA;
+  --ink:        #111111;
+  --grey:       #6B6B6B;
+  --line:       #E4E4E4;
+  --accent:     #2B3A4A;   /* muted slate-blue, used sparingly */
+  --text-muted: #767676;
 
-  --font-display: "Fraunces", Georgia, serif;
-  --font-body:    "Karla", -apple-system, sans-serif;
+  --font-display: "Archivo", -apple-system, sans-serif;
+  --font-body:    "Inter", -apple-system, sans-serif;
   --font-mono:    "Space Mono", monospace;
 
-  --radius: 2px;
+  --radius: 0px;
 }
 
 *{ box-sizing: border-box; }
 html{ scroll-behavior: smooth; }
 body{
   margin: 0;
-  background: var(--ivory);
-  color: var(--charcoal);
+  background: var(--bg);
+  color: var(--ink);
   font-family: var(--font-body);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -35,14 +32,14 @@ img{ max-width: 100%; display:block; }
 a{ color: inherit; }
 
 :focus-visible{
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
 
 .wrap{
-  max-width: 1180px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 32px;
 }
 
 /* ==========================================================
@@ -52,8 +49,8 @@ header.site{
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--ivory);
-  border-bottom: 1px solid var(--hairline);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
 }
 .site-nav{
   display:flex;
@@ -63,125 +60,97 @@ header.site{
 }
 .wordmark{
   font-family: var(--font-display);
-  font-size: 1.55rem;
-  font-weight: 500;
-  letter-spacing: 0.015em;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   text-decoration: none;
-  color: var(--charcoal);
+  color: var(--ink);
 }
 .wordmark em{
-  font-style: italic;
-  color: var(--oxblood);
+  font-style: normal;
+  color: var(--ink);
 }
 .site-nav nav a{
   text-decoration:none;
-  color: var(--charcoal);
-  font-size: 0.82rem;
+  color: var(--ink);
+  font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  margin-left: 32px;
-  opacity: 0.75;
+  margin-left: 34px;
+  opacity: 0.6;
 }
-.site-nav nav a:hover{ opacity: 1; color: var(--oxblood); }
+.site-nav nav a:hover{ opacity: 1; }
 
 /* ==========================================================
    HERO
    ========================================================== */
 .hero{
-  padding: 88px 0 72px;
-  position: relative;
-  overflow: hidden;
+  padding: 100px 0 80px;
+  border-bottom: 1px solid var(--line);
 }
 .hero .eyebrow{
   font-family: var(--font-mono);
   text-transform: uppercase;
-  letter-spacing: 0.18em;
-  font-size: 0.7rem;
-  color: var(--gold);
-  margin: 0 0 20px;
+  letter-spacing: 0.16em;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin: 0 0 24px;
 }
 .hero h1{
   font-family: var(--font-display);
-  font-size: clamp(2.3rem, 5.5vw, 3.8rem);
-  line-height: 1.1;
-  margin: 0 0 22px;
-  max-width: 15ch;
-  font-weight: 500;
-  color: var(--charcoal);
+  font-size: clamp(2.1rem, 5vw, 3.5rem);
+  line-height: 1.12;
+  margin: 0 0 24px;
+  max-width: 16ch;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
 }
-.hero h1 .accent{ color: var(--oxblood); font-style: italic; }
+.hero h1 .accent{ color: var(--ink); font-style: normal; }
 .hero p.sub{
-  max-width: 48ch;
+  max-width: 50ch;
   color: var(--text-muted);
-  font-size: 1.08rem;
-  margin: 0 0 36px;
+  font-size: 1.02rem;
+  margin: 0 0 40px;
 }
-.stitch-line{
-  width: 100%;
-  max-width: 360px;
-  height: auto;
-  margin-bottom: 40px;
-}
-.stitch-line path{
-  fill: none;
-  stroke: var(--gold);
-  stroke-width: 1.4;
-  stroke-dasharray: 2 5;
-  stroke-linecap: round;
-}
-@media (prefers-reduced-motion: no-preference){
-  .stitch-line path{
-    stroke-dasharray: 600;
-    stroke-dashoffset: 600;
-    animation: draw 1.6s ease-out forwards 0.15s;
-  }
-}
-@keyframes draw{ to{ stroke-dashoffset: 0; } }
 
 .btn{
   display: inline-flex;
   align-items: center;
   gap: 8px;
   font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 0.85rem;
+  font-weight: 600;
+  font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  padding: 15px 30px;
+  padding: 16px 32px;
   border-radius: var(--radius);
   border: none;
   cursor: pointer;
   text-decoration: none;
-  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+  transition: opacity 0.15s ease;
 }
-.btn:hover{ transform: translateY(-1px); }
-.btn-primary{ background: var(--oxblood); color: var(--ivory); }
-.btn-primary:hover{ background: var(--oxblood-dark); }
+.btn:hover{ opacity: 0.75; }
+.btn-primary{ background: var(--ink); color: var(--bg); }
 .btn-outline{
   background: transparent;
-  color: var(--charcoal);
-  border: 1px solid var(--charcoal);
+  color: var(--ink);
+  border: 1px solid var(--ink);
 }
-.btn-outline:hover{ border-color: var(--gold); color: var(--gold); }
 
 /* ==========================================================
-   DIVIDER — thin gold hairline instead of stitching
+   DIVIDER
    ========================================================== */
-.stitched-divider{
-  height: 1px;
-  background: linear-gradient(to right, transparent, var(--gold) 15%, var(--gold) 85%, transparent);
-  border: none;
-  margin: 0;
-  opacity: 0.5;
-}
+.stitched-divider{ display: none; }
 
 /* ==========================================================
    SHOP SECTION
    ========================================================== */
 .shop{
-  background: var(--ivory-dim);
-  color: var(--charcoal);
-  padding: 64px 0 88px;
+  background: var(--bg);
+  color: var(--ink);
+  padding: 64px 0 100px;
 }
 .shop-head{
   display:flex;
@@ -193,13 +162,15 @@ header.site{
 }
 .shop-head h2{
   font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 500;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   margin: 0;
 }
 .shop-head p{
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   color: var(--text-muted);
   margin: 0;
 }
@@ -207,121 +178,100 @@ header.site{
 .filters{
   display:flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 36px;
+  gap: 0;
+  margin-bottom: 44px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 .chip{
   font-family: var(--font-body);
   font-size: 0.78rem;
-  letter-spacing: 0.03em;
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--hairline);
-  background: var(--paper);
-  color: var(--charcoal);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+  padding: 14px 20px;
+  border: none;
+  border-right: 1px solid var(--line);
+  background: transparent;
+  color: var(--text-muted);
   cursor: pointer;
 }
 .chip[aria-pressed="true"]{
-  background: var(--charcoal);
-  color: var(--ivory);
-  border-color: var(--charcoal);
+  color: var(--bg);
+  background: var(--ink);
 }
 
 .grid{
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 40px 24px;
 }
 
 .card{
-  background: var(--paper);
-  border: 1px solid var(--hairline);
+  background: transparent;
+  border: none;
   position: relative;
   display: flex;
   flex-direction: column;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
-}
-.card:hover{
-  box-shadow: 0 12px 28px rgba(34,31,28,0.08);
-  transform: translateY(-2px);
 }
 .card .thumb{
-  aspect-ratio: 1 / 1;
-  background: linear-gradient(135deg, var(--ivory-dim), var(--ivory));
+  aspect-ratio: 4 / 5;
+  background: var(--paper);
   display:flex;
   align-items:center;
   justify-content:center;
   overflow: hidden;
   position: relative;
+  margin-bottom: 16px;
 }
-.card .thumb img{ width:100%; height:100%; object-fit: cover; }
+.card .thumb img{
+  width:100%; height:100%; object-fit: cover;
+}
 .card .thumb .placeholder-icon{
-  width: 42%;
-  opacity: 0.25;
-  color: var(--gold);
-}
-
-.stamp{
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 0.64rem;
-  letter-spacing: 0.03em;
-  color: var(--gold-bright);
-  border: 1px solid var(--gold-bright);
-  border-radius: 50%;
-  width: 54px;
-  height: 54px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding: 4px;
-  line-height: 1.15;
-  background: rgba(255,255,255,0.9);
+  width: 32%;
+  opacity: 0.15;
+  color: var(--ink);
 }
 
 .badge{
   position: absolute;
-  top: 14px;
-  left: 14px;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
+  top: 12px;
+  left: 12px;
+  font-family: var(--font-body);
+  font-size: 0.64rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  background: var(--oxblood);
-  color: var(--ivory);
-  padding: 5px 10px;
-  border-radius: 1px;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 5px 9px;
 }
 
 .card-body{
-  padding: 20px 18px 20px;
   display:flex;
   flex-direction: column;
   flex: 1;
 }
 .card-body .cat{
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--gold);
-  margin: 0 0 8px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin: 0 0 6px;
 }
 .card-body h3{
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-weight: 500;
-  font-size: 1.15rem;
+  font-size: 0.92rem;
   margin: 0 0 8px;
-  line-height: 1.32;
+  line-height: 1.4;
+  color: var(--ink);
 }
 .card-body .desc{
-  font-size: 0.87rem;
+  font-size: 0.82rem;
   color: var(--text-muted);
-  margin: 0 0 18px;
+  margin: 0 0 16px;
   flex: 1;
 }
 .card-footer{
@@ -329,29 +279,26 @@ header.site{
   align-items:center;
   justify-content: space-between;
   gap: 10px;
-  padding-top: 14px;
-  border-top: 1px solid var(--hairline);
 }
 .price{
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 1.02rem;
-  color: var(--oxblood);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ink);
 }
 .buy-btn{
   font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 0.76rem;
+  font-weight: 600;
+  font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   background: transparent;
-  color: var(--charcoal);
-  border: 1px solid var(--charcoal);
-  padding: 9px 16px;
-  border-radius: var(--radius);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 8px 14px;
   cursor: pointer;
 }
-.buy-btn:hover{ background: var(--oxblood); border-color: var(--oxblood); color: var(--ivory); }
+.buy-btn:hover{ background: var(--ink); color: var(--bg); }
 
 .empty-state{
   font-family: var(--font-mono);
@@ -365,8 +312,9 @@ header.site{
    ABOUT STRIP
    ========================================================== */
 .about{
-  background: var(--ivory);
-  padding: 64px 0;
+  background: var(--paper);
+  padding: 72px 0;
+  border-top: 1px solid var(--line);
 }
 .about .wrap{
   display:grid;
@@ -378,9 +326,11 @@ header.site{
 }
 .about h2{
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 1.8rem;
-  margin: 0 0 16px;
+  font-weight: 700;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 0 0 18px;
 }
 .about p{ color: var(--text-muted); margin: 0 0 12px; }
 
@@ -388,8 +338,9 @@ header.site{
    FOOTER
    ========================================================== */
 footer.site{
-  background: var(--charcoal);
+  background: var(--bg);
   padding: 36px 0;
+  border-top: 1px solid var(--line);
 }
 footer.site .wrap{
   display:flex;
@@ -400,14 +351,14 @@ footer.site .wrap{
 }
 footer.site p{
   margin: 0;
-  font-size: 0.8rem;
-  color: rgba(250,246,238,0.65);
+  font-size: 0.78rem;
+  color: var(--text-muted);
 }
 footer.site a.whatsapp{
-  color: var(--gold-bright);
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 0.85rem;
+  color: var(--ink);
+  text-decoration: underline;
+  font-weight: 500;
+  font-size: 0.8rem;
 }
 
 /* toast for placeholder buy-link */
@@ -416,12 +367,10 @@ footer.site a.whatsapp{
   bottom: 22px;
   left: 50%;
   transform: translateX(-50%) translateY(120%);
-  background: var(--charcoal);
-  color: var(--ivory);
+  background: var(--ink);
+  color: var(--bg);
   padding: 12px 22px;
-  border-radius: var(--radius);
   font-size: 0.85rem;
-  border: 1px solid var(--gold);
   transition: transform 0.25s ease;
   z-index: 50;
   max-width: 90vw;
