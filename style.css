@@ -1,40 +1,33 @@
 /* ==========================================================
-   DESIGN TOKENS
+   DESIGN TOKENS — Premium ivory & gold
    ========================================================== */
 :root{
-  --ink:        #1C1815;   /* dusk-market dark background */
-  --ink-soft:   #29241F;
-  --bone:       #EFE7D3;   /* card / paper surface */
-  --bone-dim:   #E2D8BE;
-  --madder:     #B23A2E;   /* block-print red — primary action */
-  --madder-dark:#8E2C22;
-  --brass:      #B8873A;   /* price / accent */
-  --indigo:     #33475A;   /* secondary accent, links */
-  --sage:       #77815B;   /* tags */
-  --text-on-ink:  #EFE7D3;
-  --text-on-bone: #241F1A;
-  --text-muted:   #9C9384;
+  --ivory:      #FAF6EE;   /* primary background */
+  --ivory-dim:  #F1EADA;   /* card / section tint */
+  --paper:      #FFFFFF;   /* card surface */
+  --charcoal:   #221F1C;   /* primary text */
+  --oxblood:    #5C1F27;   /* deep maroon — primary action */
+  --oxblood-dark:#471620;
+  --gold:       #B5893B;   /* metallic accent */
+  --gold-bright:#C9A44C;
+  --hairline:   rgba(34,31,28,0.12);
+  --text-muted: #756B5C;
 
   --font-display: "Fraunces", Georgia, serif;
   --font-body:    "Karla", -apple-system, sans-serif;
   --font-mono:    "Space Mono", monospace;
 
-  --radius: 3px;
-  --stitch: 6px;
-}
-
-@media (prefers-color-scheme: light){
-  :root{ --text-muted: #6b6459; }
+  --radius: 2px;
 }
 
 *{ box-sizing: border-box; }
 html{ scroll-behavior: smooth; }
 body{
   margin: 0;
-  background: var(--ink);
-  color: var(--text-on-ink);
+  background: var(--ivory);
+  color: var(--charcoal);
   font-family: var(--font-body);
-  line-height: 1.5;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -42,8 +35,8 @@ img{ max-width: 100%; display:block; }
 a{ color: inherit; }
 
 :focus-visible{
-  outline: 3px solid var(--brass);
-  outline-offset: 2px;
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
 }
 
 .wrap{
@@ -59,85 +52,88 @@ header.site{
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--ink);
-  border-bottom: 1px solid rgba(239,231,211,0.12);
+  background: var(--ivory);
+  border-bottom: 1px solid var(--hairline);
 }
 .site-nav{
   display:flex;
   align-items:center;
   justify-content: space-between;
-  padding: 18px 0;
+  padding: 22px 0;
 }
 .wordmark{
   font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-size: 1.55rem;
+  font-weight: 500;
+  letter-spacing: 0.015em;
   text-decoration: none;
-  color: var(--text-on-ink);
+  color: var(--charcoal);
 }
 .wordmark em{
   font-style: italic;
-  color: var(--brass);
+  color: var(--oxblood);
 }
 .site-nav nav a{
   text-decoration:none;
-  color: var(--text-on-ink);
-  font-size: 0.92rem;
-  margin-left: 28px;
-  opacity: 0.85;
+  color: var(--charcoal);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-left: 32px;
+  opacity: 0.75;
 }
-.site-nav nav a:hover{ opacity: 1; color: var(--brass); }
+.site-nav nav a:hover{ opacity: 1; color: var(--oxblood); }
 
 /* ==========================================================
    HERO
    ========================================================== */
 .hero{
-  padding: 76px 0 64px;
+  padding: 88px 0 72px;
   position: relative;
   overflow: hidden;
 }
 .hero .eyebrow{
   font-family: var(--font-mono);
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: 0.72rem;
-  color: var(--brass);
-  margin: 0 0 18px;
+  letter-spacing: 0.18em;
+  font-size: 0.7rem;
+  color: var(--gold);
+  margin: 0 0 20px;
 }
 .hero h1{
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 5.5vw, 3.6rem);
-  line-height: 1.08;
-  margin: 0 0 20px;
-  max-width: 14ch;
-  font-weight: 600;
+  font-size: clamp(2.3rem, 5.5vw, 3.8rem);
+  line-height: 1.1;
+  margin: 0 0 22px;
+  max-width: 15ch;
+  font-weight: 500;
+  color: var(--charcoal);
 }
-.hero h1 .accent{ color: var(--madder); font-style: italic; }
+.hero h1 .accent{ color: var(--oxblood); font-style: italic; }
 .hero p.sub{
-  max-width: 46ch;
+  max-width: 48ch;
   color: var(--text-muted);
-  font-size: 1.05rem;
-  margin: 0 0 32px;
+  font-size: 1.08rem;
+  margin: 0 0 36px;
 }
 .stitch-line{
   width: 100%;
-  max-width: 420px;
+  max-width: 360px;
   height: auto;
-  margin-bottom: 36px;
+  margin-bottom: 40px;
 }
 .stitch-line path{
   fill: none;
-  stroke: var(--brass);
-  stroke-width: 2;
-  stroke-dasharray: 6 7;
+  stroke: var(--gold);
+  stroke-width: 1.4;
+  stroke-dasharray: 2 5;
   stroke-linecap: round;
-  stroke-dashoffset: 0;
 }
 @media (prefers-reduced-motion: no-preference){
   .stitch-line path{
+    stroke-dasharray: 600;
     stroke-dashoffset: 600;
-    animation: draw 1.8s ease-out forwards 0.2s;
+    animation: draw 1.6s ease-out forwards 0.15s;
   }
 }
 @keyframes draw{ to{ stroke-dashoffset: 0; } }
@@ -148,47 +144,44 @@ header.site{
   gap: 8px;
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: 0.95rem;
-  padding: 13px 26px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 15px 30px;
   border-radius: var(--radius);
   border: none;
   cursor: pointer;
   text-decoration: none;
-  transition: transform 0.15s ease, background 0.15s ease;
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
 }
 .btn:hover{ transform: translateY(-1px); }
-.btn-primary{ background: var(--madder); color: var(--bone); }
-.btn-primary:hover{ background: var(--madder-dark); }
+.btn-primary{ background: var(--oxblood); color: var(--ivory); }
+.btn-primary:hover{ background: var(--oxblood-dark); }
 .btn-outline{
   background: transparent;
-  color: var(--text-on-ink);
-  border: 1px solid rgba(239,231,211,0.4);
+  color: var(--charcoal);
+  border: 1px solid var(--charcoal);
 }
-.btn-outline:hover{ border-color: var(--brass); color: var(--brass); }
+.btn-outline:hover{ border-color: var(--gold); color: var(--gold); }
 
 /* ==========================================================
-   STITCHED DIVIDER (signature motif, reused between sections)
+   DIVIDER — thin gold hairline instead of stitching
    ========================================================== */
 .stitched-divider{
   height: 1px;
-  background-image: repeating-linear-gradient(
-    to right,
-    rgba(239,231,211,0.35) 0,
-    rgba(239,231,211,0.35) var(--stitch),
-    transparent var(--stitch),
-    transparent calc(var(--stitch) * 2)
-  );
+  background: linear-gradient(to right, transparent, var(--gold) 15%, var(--gold) 85%, transparent);
   border: none;
   margin: 0;
+  opacity: 0.5;
 }
 
 /* ==========================================================
    SHOP SECTION
    ========================================================== */
 .shop{
-  background: var(--bone);
-  color: var(--text-on-bone);
-  padding: 56px 0 80px;
+  background: var(--ivory-dim);
+  color: var(--charcoal);
+  padding: 64px 0 88px;
 }
 .shop-head{
   display:flex;
@@ -196,16 +189,17 @@ header.site{
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 28px;
+  margin-bottom: 32px;
 }
 .shop-head h2{
   font-family: var(--font-display);
-  font-size: 1.9rem;
+  font-size: 2rem;
+  font-weight: 500;
   margin: 0;
 }
 .shop-head p{
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: var(--text-muted);
   margin: 0;
 }
@@ -213,41 +207,47 @@ header.site{
 .filters{
   display:flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 32px;
+  gap: 10px;
+  margin-bottom: 36px;
 }
 .chip{
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  padding: 7px 14px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  padding: 8px 16px;
   border-radius: 999px;
-  border: 1px solid rgba(36,31,26,0.25);
-  background: transparent;
-  color: var(--text-on-bone);
+  border: 1px solid var(--hairline);
+  background: var(--paper);
+  color: var(--charcoal);
   cursor: pointer;
 }
 .chip[aria-pressed="true"]{
-  background: var(--ink);
-  color: var(--bone);
-  border-color: var(--ink);
+  background: var(--charcoal);
+  color: var(--ivory);
+  border-color: var(--charcoal);
 }
 
 .grid{
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 26px;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 28px;
 }
 
 .card{
-  background: #fff;
-  border: 1px solid rgba(36,31,26,0.1);
+  background: var(--paper);
+  border: 1px solid var(--hairline);
   position: relative;
   display: flex;
   flex-direction: column;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.card:hover{
+  box-shadow: 0 12px 28px rgba(34,31,28,0.08);
+  transform: translateY(-2px);
 }
 .card .thumb{
   aspect-ratio: 1 / 1;
-  background: linear-gradient(135deg, var(--bone-dim), var(--bone));
+  background: linear-gradient(135deg, var(--ivory-dim), var(--ivory));
   display:flex;
   align-items:center;
   justify-content:center;
@@ -256,71 +256,72 @@ header.site{
 }
 .card .thumb img{ width:100%; height:100%; object-fit: cover; }
 .card .thumb .placeholder-icon{
-  width: 46%;
-  opacity: 0.35;
+  width: 42%;
+  opacity: 0.25;
+  color: var(--gold);
 }
 
 .stamp{
   position: absolute;
-  top: 12px;
-  right: 12px;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--madder);
-  border: 1.5px solid var(--madder);
+  top: 14px;
+  right: 14px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.64rem;
+  letter-spacing: 0.03em;
+  color: var(--gold-bright);
+  border: 1px solid var(--gold-bright);
   border-radius: 50%;
-  width: 58px;
-  height: 58px;
+  width: 54px;
+  height: 54px;
   display:flex;
   align-items:center;
   justify-content:center;
   text-align:center;
-  transform: rotate(-12deg);
   padding: 4px;
-  line-height: 1.1;
-  background: rgba(255,255,255,0.85);
+  line-height: 1.15;
+  background: rgba(255,255,255,0.9);
 }
 
 .badge{
   position: absolute;
-  top: 12px;
-  left: 12px;
+  top: 14px;
+  left: 14px;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.62rem;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  background: var(--indigo);
-  color: var(--bone);
-  padding: 4px 9px;
-  border-radius: 2px;
+  letter-spacing: 0.06em;
+  background: var(--oxblood);
+  color: var(--ivory);
+  padding: 5px 10px;
+  border-radius: 1px;
 }
 
 .card-body{
-  padding: 16px 16px 18px;
+  padding: 20px 18px 20px;
   display:flex;
   flex-direction: column;
   flex: 1;
 }
 .card-body .cat{
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--sage);
-  margin: 0 0 6px;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  margin: 0 0 8px;
 }
 .card-body h3{
   font-family: var(--font-display);
-  font-size: 1.12rem;
+  font-weight: 500;
+  font-size: 1.15rem;
   margin: 0 0 8px;
-  line-height: 1.3;
+  line-height: 1.32;
 }
 .card-body .desc{
   font-size: 0.87rem;
   color: var(--text-muted);
-  margin: 0 0 16px;
+  margin: 0 0 18px;
   flex: 1;
 }
 .card-footer{
@@ -328,25 +329,29 @@ header.site{
   align-items:center;
   justify-content: space-between;
   gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
 }
 .price{
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: 1.02rem;
-  color: var(--brass);
+  color: var(--oxblood);
 }
 .buy-btn{
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: 0.82rem;
-  background: var(--ink);
-  color: var(--bone);
-  border: none;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: transparent;
+  color: var(--charcoal);
+  border: 1px solid var(--charcoal);
   padding: 9px 16px;
   border-radius: var(--radius);
   cursor: pointer;
 }
-.buy-btn:hover{ background: var(--madder); }
+.buy-btn:hover{ background: var(--oxblood); border-color: var(--oxblood); color: var(--ivory); }
 
 .empty-state{
   font-family: var(--font-mono);
@@ -360,8 +365,8 @@ header.site{
    ABOUT STRIP
    ========================================================== */
 .about{
-  background: var(--ink);
-  padding: 56px 0;
+  background: var(--ivory);
+  padding: 64px 0;
 }
 .about .wrap{
   display:grid;
@@ -373,8 +378,9 @@ header.site{
 }
 .about h2{
   font-family: var(--font-display);
-  font-size: 1.7rem;
-  margin: 0 0 14px;
+  font-weight: 500;
+  font-size: 1.8rem;
+  margin: 0 0 16px;
 }
 .about p{ color: var(--text-muted); margin: 0 0 12px; }
 
@@ -382,9 +388,8 @@ header.site{
    FOOTER
    ========================================================== */
 footer.site{
-  background: var(--ink-soft);
-  padding: 32px 0;
-  border-top: 1px solid rgba(239,231,211,0.1);
+  background: var(--charcoal);
+  padding: 36px 0;
 }
 footer.site .wrap{
   display:flex;
@@ -395,11 +400,11 @@ footer.site .wrap{
 }
 footer.site p{
   margin: 0;
-  font-size: 0.82rem;
-  color: var(--text-muted);
+  font-size: 0.8rem;
+  color: rgba(250,246,238,0.65);
 }
 footer.site a.whatsapp{
-  color: var(--brass);
+  color: var(--gold-bright);
   text-decoration: none;
   font-weight: 700;
   font-size: 0.85rem;
@@ -411,12 +416,12 @@ footer.site a.whatsapp{
   bottom: 22px;
   left: 50%;
   transform: translateX(-50%) translateY(120%);
-  background: var(--ink);
-  color: var(--bone);
-  padding: 12px 20px;
+  background: var(--charcoal);
+  color: var(--ivory);
+  padding: 12px 22px;
   border-radius: var(--radius);
   font-size: 0.85rem;
-  border: 1px solid var(--brass);
+  border: 1px solid var(--gold);
   transition: transform 0.25s ease;
   z-index: 50;
   max-width: 90vw;
